@@ -19,31 +19,42 @@ var server = app.listen(port, host, function() {
     console.log("Node.js API app listening at http://%s:%s", host, port)
 })
 
-app.use(function(req, res) {
-    res.status(404).send("404 - Not found")
-})
-
 app.get('/simsimi', (req, res) => {
 	switch (req.query.type) {
 		case 'question':
 			answer(req, res)
 			break;
+		case 'teach':
+			break;
 		
 		default:
-			res.send('{"error": "Please enter type (question, teach(no code))!}');
+			res.send('{"error": "Please enter type (question, teach!}');
 	}
 })
 
 function answer(req, res){
-	let qu = req.query.qu;
+	let qu = req.query.qu.toLowerCase();
 	if(!qu) return res.send('{"error": "Please enter question!}');
 	
-	if(dataSim.indexOf({Questions: qu}) != -1){
-		let nb = dataSim.indexOf({Questions: qu});
+	let ansA = [];
+	
+	for (let map in dataSim){
+		if(dataSim[map].Questions.toLowerCase() == qu)
+			ansA.push(map)
+		else if(dataSim[map].Questions.toLowerCase().indexOf(qu) != -1)
+			ansA.push(map)
+		else if(qu.indexOf(dataSim[map].Questions.toLowerCase()) != -1)
+			ansA.push(map);
+	}
+	
+	let nb = ansA.length != 0 ? ansA[random.int(0, ansA.length-1)]:-1;
+	
+    let rt;
+	
+	if(nb != -1){
+		let as = dataSim[nb].Answers;
 		
-		let as = typeof dataSim[nb].Answers == "string" ? dataSim[nb].Answers:dataSim[nb].Answers[random.int(0, dataSim[nb].Answers.length-1)]
-		
-		let rt = {
+		rt = {
 			Answer: as,
 			ID: dataSim[nb].ID,
 			Type: dataSim[nb].Type,
@@ -51,7 +62,7 @@ function answer(req, res){
 		};
 	} else {
 		let time = new Date();
-		let rt = {
+		rt = {
 			Answer: "Sim hong hỉu gì hết trơn ă, dạy Sim với >~<",
 			ID: -1,
 			Type: "Data not found!",
@@ -61,3 +72,7 @@ function answer(req, res){
 	
 	res.send(JSON.stringify(rt));
 }
+
+app.use(function(req, res) {
+    res.status(404).send("um")
+})
