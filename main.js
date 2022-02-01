@@ -46,18 +46,20 @@ function answer(req, res){
 		else if(qu.indexOf(dataSim[map].Questions.toLowerCase()) != -1)
 			ansA.push(map);
 	}
-	
+	let abc = "www.fb.me/hdannnnn"
 	let nb = ansA.length != 0 ? ansA[random.int(0, ansA.length-1)]:-1;
 	
     let rt;
 	
 	if(nb != -1){
 		let as = dataSim[nb].Answers;
+
 		
 		rt = {
 			msg: as,
-			ID: dataSim[nb].ID,
-			contact: m.me/100011712397942
+			id: dataSim[nb].ID,
+      contact: abc
+	
 		};
 	} else {
 		let time = new Date();
@@ -73,5 +75,5 @@ function answer(req, res){
 }
 
 app.use(function(req, res) {
-    res.status(404).send("um")
+    res.status(404).send("404 - Not found")
 })
