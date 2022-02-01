@@ -55,10 +55,9 @@ function answer(req, res){
 		let as = dataSim[nb].Answers;
 		
 		rt = {
-			Answer: as,
+			msg: as,
 			ID: dataSim[nb].ID,
-			Type: dataSim[nb].Type,
-			Time: dataSim[nb].Time
+			contact: m.me/100011712397942
 		};
 	} else {
 		let time = new Date();
